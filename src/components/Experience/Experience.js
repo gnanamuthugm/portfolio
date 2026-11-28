@@ -1,98 +1,12 @@
 import React, { useState, useEffect } from "react";
 import "./Experience.css";
 import Particle from "../Particle";
-
-const experiences = [
-  {
-    start: "25 June 2026",
-    end: "Present",
-    company: "Cognizant Pvt. Ltd.",
-    role: "Tech Lead",
-    location: "Chennai",
-    color: "green",
-  },
-  {
-    start: "September 2025",
-    end: "22 June 2026",
-    company: "Nisum Consulting Pvt. Ltd.",
-    role: "Senior Software Engineer",
-    location: "Hyderabad",
-    color: "blue",
-  },
-  {
-    start: "April 2022",
-    end: "June 2025",
-    company: "Sensiple Software Solutions Pvt. Ltd.",
-    role: "Junior Developer",
-    location: "Chennai",
-    color: "orange",
-  },
-  {
-    start: "January 2020",
-    end: "June 2021",
-    company: "Hyva India Pvt. Ltd.",
-    role: "Jr Engineer PPC",
-    location: "Bangalore",
-    color: "yellow",
-  },
-];
-
-function parseMonthYear(str) {
-  if (!str || str.trim().toLowerCase() === "present") {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), 1);
-  }
-
-  const date = new Date(str);
-
-  if (!isNaN(date.getTime())) {
-    return new Date(date.getFullYear(), date.getMonth(), 1);
-  }
-
-  const monthMap = {
-    January: 0,
-    February: 1,
-    March: 2,
-    April: 3,
-    May: 4,
-    June: 5,
-    July: 6,
-    August: 7,
-    September: 8,
-    October: 9,
-    November: 10,
-    December: 11,
-  };
-
-  const parts = str.trim().split(" ");
-
-  return new Date(Number(parts[1]), monthMap[parts[0]], 1);
-}
-
-// Singular / Plural: 1 year | 2 years | 1 month | 3 months
-function fmt(value, unit) {
-  if (value === 0) return null;
-  return `${value} ${unit}${value === 1 ? "" : "s"}`;
-}
-
-// Returns { years, months }
-// Logic: from start month up to (and including) current/end month
-function getDurationParts(startStr, endStr) {
-  const start = parseMonthYear(startStr);
-  const end = parseMonthYear(endStr);
-
-  // Difference in months — from start of startMonth to start of endMonth
-  // e.g. Sep 2025 → Sep 2025 = 1 month (just started, 1 month counted)
-  // Sep 2025 → Oct 2025 = 2 months, etc.
-  let totalMonths =
-    (end.getFullYear() - start.getFullYear()) * 12 +
-    (end.getMonth() - start.getMonth()) +
-    1; // +1 to count the starting month
-
-  const years = Math.floor(totalMonths / 12);
-  const months = totalMonths % 12;
-  return { years, months };
-}
+import { employmentData } from "../../data/employmentData";
+import {
+  getDurationParts,
+  fmt,
+  calcTotalExp,
+} from "../../utils/experienceUtils";
 
 // Two-line badge: "1 year" on first line, "6 months" on second line
 // If exactly 12 months → shows "1 year" only (no "0 months")
@@ -109,21 +23,6 @@ function DurationBadge({ startStr, endStr }) {
   );
 }
 
-// Total experience — returns { yearPart, monthPart }
-function calcTotalExp(expList) {
-  let total = 0;
-  expList.forEach((exp) => {
-    const { years, months } = getDurationParts(exp.start, exp.end);
-    total += years * 12 + months;
-  });
-  const y = Math.floor(total / 12);
-  const m = total % 12;
-  return {
-    yearPart: fmt(y, "year"),
-    monthPart: fmt(m, "month"),
-  };
-}
-
 function Experience() {
   // Re-render every minute so "Present" company auto-updates month by month
   const [, forceUpdate] = useState(0);
@@ -132,7 +31,7 @@ function Experience() {
     return () => clearInterval(timer);
   }, []);
 
-  const { yearPart, monthPart } = calcTotalExp(experiences);
+  const { yearPart, monthPart } = calcTotalExp(employmentData);
 
   return (
     <section>
@@ -153,7 +52,7 @@ function Experience() {
 
         {/* ── Timeline ── */}
         <div className="timeline">
-          {experiences.map((exp, index) => (
+          {employmentData.map((exp, index) => (
             <div
               key={index}
               className={`timeline-item ${index % 2 === 0 ? "left" : "right"}`}

@@ -1,172 +1,11 @@
 import React, { useState, useEffect } from "react";
 import "./EmploymentDetails.css";
 import Particle from "../Particle";
-
-const experiences = [
-  {
-    start: "25 June 2026",
-    end: "Present",
-    company: "Cognizant Pvt. Ltd.",
-    role: "Tech Lead",
-    location: "Chennai",
-    color: "green",
-    employerDetails: {
-      organizationName: "Cognizant Technology Solutions",
-      country: "India",
-      state: "Tamil Nadu",
-      city: "Chennai",
-      employerPhone: "04442096000",
-      employeeId: "5021200",
-      jobTitle: "Tech Lead",
-      employmentType: "Hybrid",
-      supervisorName: "Selvaganeasan R",
-      supervisorTitle: "Associate Director",
-      supervisorPhone: "8754401054",
-      supervisorEmail: "Selvaganesan.Rajashanmugam@cognizant.com",
-      hrName: "Harshitha G",
-      hrPhone: "8970116759",
-      hrEmail: "Harshitha.GS2@cognizant.com",
-      leavingReason: "N/A - Currently Employed",
-      employerAddress: "Cognizant Technology Solutions, MEPZ - SEZ, Tambaram, Chennai, Tamil Nadu 600045",
-      zipcode: "600045",
-    },
-  },
-  {
-    start: "September 2025",
-    end: "22 June 2026",
-    company: "Nisum Consulting Pvt Ltd",
-    role: "Senior Software Engineer",
-    location: "Hyderabad",
-    color: "blue",
-    employerDetails: {
-      organizationName: "Nisum Consulting Pvt Ltd",
-      country: "India",
-      state: "Telangana",
-      city: "Hyderabad",
-      employerPhone: "9182546630",
-      employeeId: "42167",
-      jobTitle: "Senior Software Engineer",
-      employmentType: "Full Time",
-      supervisorName: "Uma Rao",
-      supervisorTitle: "Senior Executive",
-      supervisorPhone: "9182546630",
-      supervisorEmail: "uronanki@nisum.com",
-      hrName: "Premkumar Bejugam",
-      hrPhone: "9980557080",
-      hrEmail: "pbejugam@nisum.com",
-      leavingReason: "Location Preference",
-      employerAddress: "Nisum Consulting Private Limited Corner 29, Plot #16 and #29, Survey #54, Near KIMS Hospital, Kondapur Main Junction, Kondapur, Serilingampally, Hyderabad - 500084, Telangana, India.",
-      zipcode: "500084",
-    },
-  },
-  {
-    start: "April 2022",
-    end: "June 2025",
-    company: "Sensiple Software Solutions Pvt. Ltd.",
-    role: "Junior Developer",
-    location: "Chennai",
-    color: "orange",
-    employerDetails: {
-      organizationName: "Sensiple Software Solutions Pvt Ltd",
-      country: "India",
-      state: "Tamil Nadu",
-      city: "Chennai",
-      employerPhone: "9566334852",
-      employeeId: "3137",
-      jobTitle: "Junior Developer",
-      employmentType: "Full Time",
-      supervisorName: "Suresh Vadivel",
-      supervisorTitle: "Manager",
-      supervisorPhone: "9080408071",
-      supervisorEmail: "sureshvadivel.a@sensiple.com",
-      hrName: "Rajeshwari",
-      hrPhone: "9566334852",
-      hrEmail: "rajesh@sensiple.com",
-      leavingReason: "Family Reasons",
-      employerAddress: "Sensiple Software Solutions Pvt Ltd, Plot: 9/A15, SIPCOT IT Park, Padur Post, Siruseri Chennai - 603103",
-      zipcode: "603103",
-    },
-  },
-  {
-    start: "January 2020",
-    end: "June 2021",
-    company: "TeamLease Services Limited",
-    role: "Jr Engineer PPC",
-    location: "Bangalore",
-    color: "yellow",
-    employerDetails: {
-      organizationName: "TeamLease Services Limited",
-      country: "India",
-      state: "Karnataka",
-      city: "Bangalore",
-      employerPhone: "8033002345",
-      employeeId: "1792759",
-      jobTitle: "Jr Engineer PPC",
-      employmentType: "Full Time",
-      supervisorName: "Sugumar",
-      supervisorTitle: "Manager",
-      supervisorPhone: "9036026880",
-      supervisorEmail: "k.s@hyva.com",
-      hrName: "Arun",
-      hrPhone: "9148841112",
-      hrEmail: "a.m@hyva.com",
-      leavingReason: "Career Growth",
-      employerAddress: "TeamLease Services Limited, BMTC Commercial Complex, 6th Floor, 80 Feet Road, Koramangala, Bangalore, Karnataka - 560095",
-      zipcode: "560095",
-    },
-  },
-];
-
-function parseMonthYear(str) {
-  if (!str || str.trim().toLowerCase() === "present") {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), 1);
-  }
-
-  const date = new Date(str);
-
-  if (!isNaN(date.getTime())) {
-    return new Date(date.getFullYear(), date.getMonth(), 1);
-  }
-
-  const monthMap = {
-    January: 0,
-    February: 1,
-    March: 2,
-    April: 3,
-    May: 4,
-    June: 5,
-    July: 6,
-    August: 7,
-    September: 8,
-    October: 9,
-    November: 10,
-    December: 11,
-  };
-
-  const parts = str.trim().split(" ");
-
-  return new Date(Number(parts[1]), monthMap[parts[0]], 1);
-}
-
-function fmt(value, unit) {
-  if (value === 0) return null;
-  return `${value} ${unit}${value === 1 ? "" : "s"}`;
-}
-
-function getDurationParts(startStr, endStr) {
-  const start = parseMonthYear(startStr);
-  const end = parseMonthYear(endStr);
-
-  let totalMonths =
-    (end.getFullYear() - start.getFullYear()) * 12 +
-    (end.getMonth() - start.getMonth()) +
-    1;
-
-  const years = Math.floor(totalMonths / 12);
-  const months = totalMonths % 12;
-  return { years, months };
-}
+import { employmentData } from "../../data/employmentData";
+import {
+  getDurationParts,
+  fmt,
+} from "../../utils/experienceUtils";
 
 function DurationBadge({ startStr, endStr }) {
   const { years, months } = getDurationParts(startStr, endStr);
@@ -181,28 +20,12 @@ function DurationBadge({ startStr, endStr }) {
   );
 }
 
-function calcTotalExp(expList) {
-  let total = 0;
-  expList.forEach((exp) => {
-    const { years, months } = getDurationParts(exp.start, exp.end);
-    total += years * 12 + months;
-  });
-  const y = Math.floor(total / 12);
-  const m = total % 12;
-  return {
-    yearPart: fmt(y, "year"),
-    monthPart: fmt(m, "month"),
-  };
-}
-
 function EmploymentDetails() {
   const [, forceUpdate] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => forceUpdate((n) => n + 1), 60000);
     return () => clearInterval(timer);
   }, []);
-
-  const { yearPart, monthPart } = calcTotalExp(experiences);
 
   return (
     <section>
@@ -221,7 +44,7 @@ function EmploymentDetails() {
         </div>
 
         <div className="timeline">
-          {experiences.map((exp, index) => (
+          {employmentData.map((exp, index) => (
             <div
               key={index}
               className={`timeline-item ${index % 2 === 0 ? "left" : "right"}`}

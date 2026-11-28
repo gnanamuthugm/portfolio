@@ -1,8 +1,18 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Card from "react-bootstrap/Card";
 import { ImPointRight } from "react-icons/im";
+import { employmentData } from "../../data/employmentData";
+import { calcITExp } from "../../utils/experienceUtils";
 
 function AboutCard() {
+  const [itExperience, setItExperience] = useState("");
+
+  useEffect(() => {
+    const { totalYears, totalMonths } = calcITExp(employmentData);
+    const decimalYears = totalYears + (totalMonths / 12);
+    setItExperience(`${decimalYears.toFixed(1)} years`);
+  }, []);
+
   return (
     <Card className="quote-card-view">
       <Card.Body>
@@ -13,11 +23,11 @@ function AboutCard() {
             <span className="purple">Chennai, India.</span>
             <br />
             <br />
-            I'm a <b className="purple">Conversational AI Engineer</b> with over
-            4+ years of experience building intelligent IVR and chatbot
+            I'm a <b className="purple">Conversational AI Engineer</b> with{" "}
+            <b className="purple">{itExperience}</b> building intelligent IVR and chatbot
             solutions using <b className="purple">Dialogflow CX</b>,{" "}
             <b className="purple">Node.js</b>, and{" "}
-            <b className="purple">Google Cloud Platform</b>. I’ve designed and
+            <b className="purple">Google Cloud Platform</b>. I've designed and
             deployed voicebots that reduced call handling time by{" "}
             <b className="purple">25%</b>, improved resolution speed by{" "}
             <b className="purple">15%</b>, and automated more than{" "}
